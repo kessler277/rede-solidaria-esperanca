@@ -11,7 +11,6 @@ USE rede_solidaria_esperanca;
 CREATE TABLE doador (
     id_doador INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(150) NOT NULL,
-    cpf VARCHAR(14) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
     telefone VARCHAR(20),
     data_cadastro DATE NOT NULL,
@@ -21,9 +20,7 @@ CREATE TABLE doador (
 CREATE TABLE beneficiario (
     id_beneficiario INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(150) NOT NULL,
-    cpf VARCHAR(14) NOT NULL UNIQUE,
     telefone VARCHAR(20),
-    endereco VARCHAR(200) NOT NULL,
     quantidade_familiares INT NOT NULL DEFAULT 1,
     data_cadastro DATE NOT NULL,
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
@@ -77,7 +74,7 @@ CREATE TABLE doacao_item (
     id_item INT NOT NULL,
     quantidade INT NOT NULL,
     PRIMARY KEY (id_doacao, id_item),
-    FOREIGN KEY (id_doacao) REFERENCES doacao(id_doacao),
+    FOREIGN KEY (id_doacao) REFERENCES doacao(id_doacao) ON DELETE CASCADE,
     FOREIGN KEY (id_item) REFERENCES item(id_item),
     CHECK (quantidade > 0)
 ) ENGINE=InnoDB;
@@ -98,7 +95,7 @@ CREATE TABLE entrega_item (
     id_item INT NOT NULL,
     quantidade INT NOT NULL,
     PRIMARY KEY (id_entrega, id_item),
-    FOREIGN KEY (id_entrega) REFERENCES entrega(id_entrega),
+    FOREIGN KEY (id_entrega) REFERENCES entrega(id_entrega) ON DELETE CASCADE,
     FOREIGN KEY (id_item) REFERENCES item(id_item),
     CHECK (quantidade > 0)
 ) ENGINE=InnoDB;
