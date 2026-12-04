@@ -1,18 +1,57 @@
-<!doctype html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rede Solidária Esperança</title>
-  </head>
-  <body>
-    <main>
-      <h1>Rede Solidária Esperança</h1>
-      <p>Sistema de Gestão de Doações</p>
-      <hr />
-      <p id="status">Consultando API...</p>
-      <p id="data"></p>
-    </main>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rede Solidaria Esperanca</title>
+</head>
+<body>
+    <section id="login">
+        <div class="login-card">
+            <div class="logo">RSE</div>
+            <h1>Rede Solidária Esperança</h1>
+            <p>Sistema de Gestão de Doações</p>
+            <form id="loginForm">
+                <label>E-mail</label>
+                <input id="email" type="email" required>
+                <label>Senha</label>
+                <input id="senha" type="password" required>
+                <button type="submit">Entrar no sistema</button>
+            </form>
+            <p id="mensagem"></p>
+        </div>
+    </section>
+
+    <section id="painel" hidden>
+        <aside>
+            <h2>Esperança</h2>
+            <small>Gestão de Doações</small>
+            <nav>
+                <button>Visão geral</button>
+                <button disabled>Doadores</button>
+                <button disabled>Beneficiários</button>
+                <button disabled>Doações</button>
+                <button disabled>Estoque</button>
+                <button disabled>Entregas</button>
+            </nav>
+            <button id="sair">Sair do sistema</button>
+        </aside>
+
+        <main>
+            <h1>Painel administrativo</h1>
+            <p id="boasVindas"></p>
+            <div class="cards">
+                <article><h3>Doadores</h3><strong>--</strong></article>
+                <article><h3>Beneficiários</h3><strong>--</strong></article>
+                <article><h3>Doações</h3><strong>--</strong></article>
+                <article><h3>Entregas</h3><strong>--</strong></article>
+            </div>
+            <article class="status">
+                <h2>Status do sistema</h2>
+                <p id="statusApi">Verificando conexão...</p>
+            </article>
+        </main>
+    </section>
     <script type="module" src="/src/main.js"></script>
-  </body>
+</body>
 </html>
